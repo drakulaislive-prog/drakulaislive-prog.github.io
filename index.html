@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#090a0c" />
+    <title>Shadow Hunter</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23090a0c'/%3E%3Cpath d='M14 48V32l18-16 18 16v16H38V36H26v12z' fill='%23e94135'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="game" aria-label="Shadow Hunter game"></canvas>
+
+      <section id="menu" class="overlay menu-panel">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="eyebrow">NIGHT OPERATIONS</p>
+        <h1>SHADOW<br /><strong>HUNTER</strong></h1>
+        <p class="subtitle">Eliminate the targets. Leave no witnesses.</p>
+        <button id="startButton" class="primary-button">
+          <span>START CONTRACT</span>
+          <b>ENTER</b>
+        </button>
+        <div class="controls">
+          <div><kbd>WASD</kbd><span>MOVE</span></div>
+          <div><kbd>MOUSE</kbd><span>AIM</span></div>
+          <div><kbd>LMB</kbd><span>ATTACK</span></div>
+          <div><kbd>SHIFT</kbd><span>SPRINT</span></div>
+        </div>
+      </section>
+
+      <section id="deathScreen" class="overlay end-panel hidden">
+        <p class="eyebrow">CONTRACT FAILED</p>
+        <h2>DETECTED</h2>
+        <p id="deathReason">The shadows will not forgive.</p>
+        <button id="retryButton" class="primary-button"><span>TRY AGAIN</span><b>R</b></button>
+      </section>
+
+      <section id="victoryScreen" class="overlay end-panel hidden">
+        <p class="eyebrow">CONTRACT COMPLETE</p>
+        <h2>MISSION<br />ACCOMPLISHED</h2>
+        <div class="score-card">
+          <div><span>TIME</span><strong id="finalTime">0:00</strong></div>
+          <div><span>ALERTS</span><strong id="finalAlerts">0</strong></div>
+        </div>
+        <button id="continueButton" class="primary-button"><span>NEW CONTRACT</span><b>R</b></button>
+      </section>
+
+      <div id="hud" class="hud hidden">
+        <div class="mission">
+          <p>CONTRACT 01</p>
+          <h3><span id="targetCount">3</span> TARGETS REMAIN</h3>
+        </div>
+        <div class="status-bars">
+          <div class="bar-row"><span>STEALTH</span><div class="bar"><i id="stealthBar"></i></div></div>
+          <div class="bar-row"><span>HEALTH</span><div class="bar health"><i id="healthBar"></i></div></div>
+        </div>
+        <div class="alert-indicator" id="alertIndicator">
+          <i></i><span>UNDETECTED</span>
+        </div>
+      </div>
+
+      <div id="toast" class="toast hidden"></div>
+
+      <div class="touch-controls" id="touchControls">
+        <div id="movePad" class="move-pad"><i id="moveStick"></i></div>
+        <button id="attackButton" class="attack-button" aria-label="Attack">ATTACK</button>
+        <button id="sprintButton" class="sprint-button" aria-label="Sprint">RUN</button>
+      </div>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
